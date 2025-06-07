@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 import { vapi } from "@/lib/vapi.sdk";
-import { interviewer } from "@/constants";
+import { generator, interviewer } from "@/constants";
 import { createFeedback } from "@/lib/actions/general.action";
 
 enum CallStatus {
@@ -123,8 +123,11 @@ const Agent = ({
           username: userName,
           userid: userId,
         },
+        clientMessages: "transcript",
+        serverMessages: undefined,
       });
-    } else {
+    } 
+    else {
       let formattedQuestions = "";
       if (questions) {
         formattedQuestions = questions
@@ -136,6 +139,8 @@ const Agent = ({
         variableValues: {
           questions: formattedQuestions,
         },
+        clientMessages: "transcript",
+        serverMessages: undefined,
       });
     }
   };
